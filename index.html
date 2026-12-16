@@ -1934,6 +1934,67 @@
             startImpostor();
             startConnections();
         });
+
+        // === BÚSQUEDA EN VIVO CON THESPORTSDB (Gratis, sin API key) ===
+let apiTimer = null;
+const apiCache = new Map();
+
+function mapPos(str = "") {
+    const s = str.toLowerCase();
+    if (s.includes("goalkeeper") || s.includes("keeper")) return "POR";
+    if (s.includes("defender") || s.includes("back")) return "DEF";
+    if (s.includes("midfield") || s.includes("winger")) return "MED";
+    return "DEL";
+}
+
+function calcAge(dateStr) {
+    if (!dateStr) return 0;
+    const birth = new Date(dateStr);
+    if (isNaN(birth)) return 0;
+    const diff = Date.now() - birth.getTime();
+    return Math.floor(diff / (365.25 * 24 * 60 * 60 * 1000));
+}
+
+async function searchSportsDB(query) {
+    const q = query.trim();
+    if (q.length < 3) return [];
+    if (apiCache.has(q.toLowerCase())) return apiCache.get(q.toLowerCase());
+
+    try {
+        const res = await fetch(`https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p=${encodeURIComponent(q)}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const players = (data.player || [])
+            .filter(p => (p.strSport || "").toLowerCase() === "soccer")
+            .slice(0, 6)
+            .map(p => ({
+                id: "tsdb_" + p.idPlayer,
+                name: p.strPlayer,
+                wiki: p.strPlayer.replace(/\s+/g, "_"),
+                photoUrl: p.strCutout || p.strThumb || p.strRender || "",
+                nat: p.strNationality || "Desconocido",
+                flag: "🌍",
+                club: p.strTeam || "Sin club",
+                league: p.strLeague || "Fútbol",
+                season: "Actual",
+                apps: 0,
+                goals: 0,
+                assists: 0,
+                pos: mapPos(p.strPosition),
+                age: calcAge(p.dateBorn),
+                careerGoals: 0,
+                value: 0,
+                color: "#22d3ee",
+                clubs: p.strTeam ? [p.strTeam] : [],
+                career: p.strTeam ? [{ club: p.strTeam, years: "Actual", color: "#22d3ee" }] : [],
+                fromAPI: true
+            }));
+        apiCache.set(q.toLowerCase(), players);
+        return players;
+    } catch (e) {
+        return [];
+    }
+}
     </script>
 </body>
 </html>
