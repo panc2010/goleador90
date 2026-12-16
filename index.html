@@ -41,7 +41,6 @@
             color: #f1f5f9;
             overflow-x: hidden;
         }
-        /* Ocultamos el fondo espacial para diferenciarnos por completo */
         #starfield {
             display: none;
         }
@@ -49,7 +48,6 @@
             position: relative;
             z-index: 10;
         }
-        /* Galería de Tarjetas Propia (GOLEADOR90 Stadium Cards) */
         .f11-card {
             background: linear-gradient(145deg, rgba(11, 28, 22, 0.96) 0%, rgba(7, 19, 14, 0.98) 100%);
             border: 1px solid #1b4335;
@@ -131,13 +129,11 @@
         .animate-flip { animation: flipIn 0.4s ease forwards; }
         .animate-shake { animation: shake 0.3s ease-in-out; }
 
-        /* Scrollbar */
         ::-webkit-scrollbar { width: 7px; height: 7px; }
         ::-webkit-scrollbar-track { background: #050d0a; }
         ::-webkit-scrollbar-thumb { background: #1d4636; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #10b981; }
 
-        /* Buscador blanco estilo Goleador90 */
         .f11-search {
             background-color: #f8fafc;
             color: #052e16;
@@ -153,7 +149,6 @@
             box-shadow: 0 0 24px rgba(16, 185, 129, 0.38);
         }
 
-        /* Botones Skip y Give Up */
         .btn-skip {
             background-color: #a3e635;
             color: #050d0a;
@@ -178,7 +173,6 @@
             color: #ffffff;
         }
 
-        /* Barra de progreso horizontal */
         .progress-pip {
             height: 6px;
             width: 30px;
@@ -190,7 +184,6 @@
         .progress-pip.miss { background-color: #ef4444; border-color: #f87171; }
         .progress-pip.win { background-color: #a3e635; border-color: #bef264; }
 
-        /* Tarjeta de Hub */
         .hub-card {
             background: rgba(11, 28, 22, 0.88);
             border: 1px solid #1d4636;
@@ -203,7 +196,6 @@
             box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.25);
         }
 
-        /* Celdas del Statdle */
         .stat-box {
             background: rgba(7, 20, 15, 0.9);
             border: 1.5px solid #1f4b3a;
@@ -223,7 +215,6 @@
             box-shadow: 0 0 18px rgba(16, 185, 129, 0.14);
         }
 
-        /* Celdas Wordle */
         .guess-cell {
             display: flex;
             flex-direction: column;
@@ -239,7 +230,6 @@
             min-height: 54px;
         }
 
-        /* Ad Slot */
         .ad-slot {
             background-image: repeating-linear-gradient(
                 -45deg,
@@ -250,53 +240,6 @@
             );
         }
 
-        /* Galería de Tarjetas (Card + PLAY bar) */
-        .f11-card {
-            background: #081812;
-            border: 1.5px solid #193e30;
-            border-radius: 1rem;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-            cursor: pointer;
-        }
-        .f11-card:hover {
-            transform: translateY(-4px);
-            border-color: #10b981;
-            box-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.3);
-        }
-        .f11-card.featured {
-            border-color: #a3e635;
-        }
-        .f11-card.featured .f11-card-footer {
-            background: #a3e635;
-            color: #050d0a;
-        }
-        .f11-card-preview {
-            height: 128px;
-            background: radial-gradient(circle at center, #113226 0%, #07140f 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 0.75rem;
-        }
-        .f11-card-footer {
-            background: #103225;
-            padding: 0.65rem 0.75rem;
-            text-align: center;
-            color: #ffffff;
-            transition: background-color 0.2s ease;
-        }
-        .f11-card:hover .f11-card-footer {
-            background: #174936;
-        }
-        .f11-card.featured:hover .f11-card-footer {
-            background: #bef264;
-        }
-
-        /* Wordle 5x6 */
         .w5-tile {
             width: 50px;
             height: 50px;
@@ -335,7 +278,6 @@
         .kb-key.present { background: #a3e635; border-color: #bef264; color: #050d0a; }
         .kb-key.absent { background: #0c1a15; border-color: #1c332a; color: #475569; }
 
-        /* Connections */
         .conn-card {
             background: #0a2018;
             border: 1.5px solid #1e4b3a;
@@ -362,7 +304,6 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-f11cyan/30 selection:text-white">
 
-    <!-- Fondo Espacial Animado -->
     <canvas id="starfield"></canvas>
 
     <!-- Toast -->
@@ -373,7 +314,7 @@
         </div>
     </div>
 
-    <!-- Modal de Búsqueda para FUTBOL11 GRID -->
+    <!-- Modal de Búsqueda para GRID -->
     <div id="grid-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-f11card border-2 border-f11cyan rounded-2xl w-full max-w-md p-5 shadow-2xl animate-pop">
             <div class="flex items-start justify-between gap-3 mb-3">
@@ -394,20 +335,17 @@
         </div>
     </div>
 
-    <!-- Capa Principal de la App -->
     <div class="app-layer flex-1 flex flex-col">
 
         <!-- Barra Superior Fija -->
         <header class="sticky top-0 z-40 bg-[#050d0a]/90 backdrop-blur-md border-b border-f11cyan/20">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-                <!-- Logo GOLEADOR90 -->
                 <button onclick="openView('hub')" class="flex items-center gap-2 group">
                     <div class="text-xl sm:text-2xl font-black italic tracking-tight leading-none select-none">
                         <span class="text-f11gold">GOLEADOR</span><span class="text-f11cyan">90</span>
                     </div>
                 </button>
 
-                <!-- Controles y Marcadores -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <button onclick="openView('hub')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-f11card hover:bg-slate-800 border border-f11cyan/30 text-xs font-bold text-slate-200 transition">
                         🏠 Juegos
@@ -424,12 +362,9 @@
             </div>
         </header>
 
-        <!-- Contenido -->
         <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-            <!-- ====================================================== -->
-            <!-- HUB / GALERÍA PRINCIPAL (10 MINIJUEGOS)                -->
-            <!-- ====================================================== -->
+            <!-- HUB PRINCIPAL -->
             <section id="view-hub" class="space-y-6 animate-pop">
                 <div class="text-center max-w-2xl mx-auto pt-1 pb-1">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-f11cyan/10 border border-f11cyan/30 text-f11cyan text-[11px] font-bold uppercase tracking-widest mb-2.5">
@@ -444,9 +379,7 @@
                     </p>
                 </div>
 
-                <!-- Galería de 10 Tarjetas -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 sm:gap-4">
-                    <!-- 1. Radar de Clubes (Dona) -->
                     <div onclick="openView('donut')" class="f11-card">
                         <div class="f11-card-preview">
                             <span class="absolute top-2 left-2 bg-f11gold text-[#050d0a] text-[9px] font-black px-2 py-0.5 rounded-full">NUEVO</span>
@@ -458,7 +391,6 @@
                         </div>
                     </div>
 
-                    <!-- 2. Ficha Oculta (Statdle) -->
                     <div onclick="openView('statdle')" class="f11-card">
                         <div class="f11-card-preview">
                             <span class="absolute top-2 left-2 bg-f11gold text-[#050d0a] text-[9px] font-black px-2 py-0.5 rounded-full">NUEVO</span>
@@ -480,7 +412,6 @@
                         </div>
                     </div>
 
-                    <!-- 3. Cruce 3x3 (Grid) -->
                     <div onclick="openView('grid')" class="f11-card">
                         <div class="f11-card-preview">
                             <span class="absolute top-2 right-2 bg-emerald-500 text-[#050d0a] text-[9px] font-black px-1.5 py-0.5 rounded-full">🔥</span>
@@ -502,7 +433,6 @@
                         </div>
                     </div>
 
-                    <!-- 4. Silueta Secreta (Featured Lime) -->
                     <div onclick="openView('wordle')" class="f11-card featured">
                         <div class="f11-card-preview">
                             <div class="relative flex items-center justify-center">
@@ -517,7 +447,6 @@
                         </div>
                     </div>
 
-                    <!-- 5. 5 Letras (Wordle) -->
                     <div onclick="openView('w5')" class="f11-card">
                         <div class="f11-card-preview">
                             <div class="flex flex-col gap-1">
@@ -543,7 +472,6 @@
                         </div>
                     </div>
 
-                    <!-- 6. Ranking Top 10 -->
                     <div onclick="openView('top10')" class="f11-card">
                         <div class="f11-card-preview">
                             <div class="w-28 space-y-1 text-[9px] font-bold">
@@ -558,7 +486,6 @@
                         </div>
                     </div>
 
-                    <!-- 7. El Infiltrado (Impostor) -->
                     <div onclick="openView('impostor')" class="f11-card">
                         <div class="f11-card-preview">
                             <div class="grid grid-cols-3 gap-1.5">
@@ -576,7 +503,6 @@
                         </div>
                     </div>
 
-                    <!-- 8. Grupos 4x4 (Connections) -->
                     <div onclick="openView('connections')" class="f11-card">
                         <div class="f11-card-preview">
                             <div class="grid grid-cols-4 gap-1">
@@ -596,7 +522,6 @@
                         </div>
                     </div>
 
-                    <!-- 9. Trayectoria (Carrera) -->
                     <div onclick="openView('career')" class="f11-card">
                         <div class="f11-card-preview">
                             <div class="flex flex-col items-center gap-1">
@@ -617,7 +542,6 @@
                         </div>
                     </div>
 
-                    <!-- 10. Duelo Mayor/Menor -->
                     <div onclick="openView('hilow')" class="f11-card">
                         <div class="f11-card-preview">
                             <div class="flex items-center gap-2 font-black">
@@ -634,9 +558,7 @@
                 </div>
             </section>
 
-            <!-- ====================================================== -->
-            <!-- CONTENEDOR DE JUEGOS                                   -->
-            <!-- ====================================================== -->
+            <!-- CONTENEDOR DE JUEGOS -->
             <div id="game-shell" class="hidden space-y-5">
                 <div class="flex items-center justify-between">
                     <button onclick="openView('hub')" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-f11card hover:bg-slate-800 border border-f11cyan/40 text-xs font-bold text-f11cyan transition">
@@ -657,7 +579,6 @@
                         <p class="text-xs sm:text-sm text-slate-300 mt-1">Adivina el equipo según las nacionalidades de su plantilla.</p>
                     </div>
 
-                    <!-- Buscador blanco + Skip -->
                     <div class="max-w-md mx-auto mb-3">
                         <div class="flex items-center gap-2 relative">
                             <div class="relative flex-1">
@@ -671,13 +592,11 @@
                         </div>
                     </div>
 
-                    <!-- Barra de progreso 0/3 -->
                     <div class="flex items-center justify-center gap-2 mb-6">
                         <div id="d-pips" class="flex items-center gap-1.5"></div>
                         <span id="d-count" class="text-xs font-bold text-slate-300 ml-1">0/3</span>
                     </div>
 
-                    <!-- Gráfico de Dona SVG -->
                     <div class="flex flex-col items-center justify-center">
                         <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
                             <svg id="d-svg" viewBox="0 0 320 320" class="w-full h-full drop-shadow-2xl"></svg>
@@ -702,7 +621,6 @@
                         <p class="text-xs sm:text-sm text-slate-300 mt-1">Encuentra al jugador secreto con las estadísticas reveladas al azar.</p>
                     </div>
 
-                    <!-- Buscador blanco + Skip -->
                     <div class="max-w-md mx-auto mb-3">
                         <div class="flex items-center gap-2 relative">
                             <div class="relative flex-1">
@@ -716,15 +634,12 @@
                         </div>
                     </div>
 
-                    <!-- Barra de progreso 0/5 -->
                     <div class="flex items-center justify-center gap-2 mb-6">
                         <div id="s-pips" class="flex items-center gap-1.5"></div>
                         <span id="s-count" class="text-xs font-bold text-slate-300 ml-1">0/5</span>
                     </div>
 
-                    <!-- Panel estilo captura 2 -->
                     <div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-                        <!-- Tarjeta Izquierda: PLAYER ? -->
                         <div class="md:col-span-5 bg-f11card border-2 border-f11cyan/50 rounded-2xl p-5 flex flex-col items-center justify-center text-center min-h-[260px] relative overflow-hidden">
                             <div id="s-player-mystery" class="flex flex-col items-center justify-center">
                                 <span class="text-lg font-extrabold tracking-widest text-slate-200 uppercase">PLAYER</span>
@@ -733,14 +648,13 @@
                             <div id="s-player-revealed" class="hidden flex-col items-center justify-center">
                                 <div class="relative w-32 h-32 rounded-2xl overflow-hidden border-2 border-f11cyan bg-[#030914] mb-3 flex items-center justify-center">
                                     <div id="s-avatar" class="absolute inset-0 flex items-center justify-center text-3xl font-black text-[#030914]"></div>
-                                    <img id="s-img" alt="" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-500" />
+                                    <img id="s-img" referrerpolicy="no-referrer" alt="" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-500" />
                                 </div>
                                 <div id="s-reveal-name" class="text-xl font-black text-white"></div>
                                 <div id="s-reveal-sub" class="text-xs font-bold text-f11gold mt-0.5"></div>
                             </div>
                         </div>
 
-                        <!-- Panel Derecho: Banner Liga + 8 casillas -->
                         <div class="md:col-span-7 flex flex-col gap-3">
                             <div class="rounded-xl border border-f11cyan bg-gradient-to-r from-[#0a2540] via-[#0e4e6e] to-[#0a2540] px-4 py-3 text-center">
                                 <span id="s-league-banner" class="text-lg sm:text-xl font-black tracking-wide text-white">LALIGA <span class="text-f11gold">2023/24</span></span>
@@ -762,7 +676,6 @@
                         </h2>
                     </div>
 
-                    <!-- Buscador blanco + Give Up -->
                     <div class="max-w-md mx-auto mb-6">
                         <div class="flex items-center gap-2 relative">
                             <div class="relative flex-1">
@@ -781,7 +694,7 @@
                     </div>
                 </section>
 
-                <!-- 4. ADIVINA EL JUGADOR (WHO ARE YA?) -->
+                <!-- 4. ADIVINA EL JUGADOR -->
                 <section id="game-wordle" class="hidden animate-pop">
                     <div class="text-center mb-4">
                         <h2 class="text-2xl sm:text-3xl font-black italic tracking-tight">
@@ -794,7 +707,7 @@
                     <div class="flex flex-col items-center mb-4">
                         <div class="relative w-28 h-28 rounded-2xl overflow-hidden border-2 border-f11cyan/60 bg-f11card flex items-center justify-center shadow-lg">
                             <div id="w-portrait-avatar" class="absolute inset-0 flex items-center justify-center text-3xl font-black text-[#030914]">?</div>
-                            <img id="w-portrait-img" alt="Silueta" class="w-full h-full object-cover object-top opacity-0 transition-all duration-500" />
+                            <img id="w-portrait-img" referrerpolicy="no-referrer" alt="Silueta" class="w-full h-full object-cover object-top opacity-0 transition-all duration-500" />
                         </div>
                     </div>
 
@@ -870,7 +783,7 @@
                         <div class="bg-f11card border border-f11cyan/40 rounded-2xl p-6 flex flex-col items-center text-center">
                             <div class="relative w-24 h-24 rounded-full overflow-hidden border-2 border-f11cyan bg-[#030914] mb-3 flex items-center justify-center">
                                 <div id="hl-a-avatar" class="absolute inset-0 flex items-center justify-center text-2xl font-black text-[#030914]"></div>
-                                <img id="hl-a-img" alt="" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-500" />
+                                <img id="hl-a-img" referrerpolicy="no-referrer" alt="" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-500" />
                             </div>
                             <div class="text-lg font-black text-white"><span id="hl-a-flag"></span> <span id="hl-a-name"></span></div>
                             <div id="hl-a-club" class="text-xs text-slate-400 mt-0.5"></div>
@@ -885,7 +798,7 @@
                         <div class="bg-f11card border border-f11border rounded-2xl p-6 flex flex-col items-center text-center">
                             <div class="relative w-24 h-24 rounded-full overflow-hidden border-2 border-slate-600 bg-[#030914] mb-3 flex items-center justify-center">
                                 <div id="hl-b-avatar" class="absolute inset-0 flex items-center justify-center text-2xl font-black text-[#030914]"></div>
-                                <img id="hl-b-img" alt="" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-500" />
+                                <img id="hl-b-img" referrerpolicy="no-referrer" alt="" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-500" />
                             </div>
                             <div class="text-lg font-black text-white"><span id="hl-b-flag"></span> <span id="hl-b-name"></span></div>
                             <div id="hl-b-club" class="text-xs text-slate-400 mt-0.5"></div>
@@ -903,7 +816,7 @@
                     <div id="hl-feedback" class="hidden max-w-md mx-auto mt-4 rounded-2xl p-3.5 text-center border animate-pop"></div>
                 </section>
 
-                <!-- 7. GOLEADOR90 WORDLE (5 LETRAS) -->
+                <!-- 7. WORDLE (5 LETRAS) -->
                 <section id="game-w5" class="hidden animate-pop">
                     <div class="text-center mb-5">
                         <h2 class="text-2xl sm:text-3xl font-black italic tracking-tight">
@@ -917,7 +830,7 @@
                     <div id="w5-keyboard" class="max-w-lg mx-auto space-y-1.5"></div>
                 </section>
 
-                <!-- 8. GOLEADOR90 TOP 10 -->
+                <!-- 8. TOP 10 -->
                 <section id="game-top10" class="hidden animate-pop">
                     <div class="text-center mb-5">
                         <h2 class="text-2xl sm:text-3xl font-black italic tracking-tight">
@@ -943,7 +856,7 @@
                     <div id="t10-list" class="max-w-xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                 </section>
 
-                <!-- 9. GOLEADOR90 IMPOSTOR -->
+                <!-- 9. IMPOSTOR -->
                 <section id="game-impostor" class="hidden animate-pop">
                     <div class="text-center mb-5">
                         <h2 class="text-2xl sm:text-3xl font-black italic tracking-tight">
@@ -957,7 +870,7 @@
                     <div id="imp-result" class="hidden max-w-md mx-auto mt-5 rounded-2xl p-4 border text-center animate-pop"></div>
                 </section>
 
-                <!-- 10. GOLEADOR90 CONNECTIONS -->
+                <!-- 10. CONNECTIONS -->
                 <section id="game-connections" class="hidden animate-pop">
                     <div class="text-center mb-4">
                         <h2 class="text-2xl sm:text-3xl font-black italic tracking-tight">
@@ -979,14 +892,12 @@
                 </section>
             </div>
 
-            <!-- Espacio AdSense Discreto -->
             <div class="mt-8 ad-slot w-full h-16 sm:h-20 rounded-2xl border border-dashed border-f11border flex flex-col items-center justify-center text-slate-500 text-center px-4">
                 <span class="text-[10px] uppercase tracking-widest font-bold text-slate-500">Espacio para Anuncio · AdSense</span>
                 <span class="text-[11px] text-slate-600 mt-0.5">Banner Adaptable Inferior</span>
             </div>
         </main>
 
-        <!-- Footer -->
         <footer class="border-t border-f11border bg-[#050d0a]/90 mt-auto">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div class="text-center sm:text-left">
@@ -1004,11 +915,7 @@
         </footer>
     </div>
 
-    <!-- JavaScript Completo -->
     <script>
-        // ============================================================
-        // FONDO ESTRELLADO ANIMADO
-        // ============================================================
         (function initStarfield() {
             const canvas = document.getElementById('starfield');
             const ctx = canvas.getContext('2d');
@@ -1041,9 +948,6 @@
             draw();
         })();
 
-        // ============================================================
-        // BASE DE DATOS: 42 JUGADORES FAMOSOS
-        // ============================================================
         const PLAYERS = [
             { id:"messi", name:"Lionel Messi", wiki:"Lionel_Messi", nat:"Argentina", flag:"🇦🇷", club:"Inter Miami", league:"MLS", season:"2016/17", apps:52, goals:54, assists:16, pos:"DEL", age:39, careerGoals:855, value:25, color:"#f7b5cd", clubs:["Barcelona","PSG","Inter Miami"], career:[{club:"Barcelona",years:"2004-2021",color:"#a50044"},{club:"PSG",years:"2021-2023",color:"#004170"},{club:"Inter Miami",years:"2023-Act.",color:"#f7b5cd"}] },
             { id:"cr7", name:"Cristiano Ronaldo", wiki:"Cristiano_Ronaldo", nat:"Portugal", flag:"🇵🇹", club:"Al-Nassr", league:"Saudi Pro", season:"2016/17", apps:46, goals:42, assists:12, pos:"DEL", age:41, careerGoals:925, value:15, color:"#facc15", clubs:["Sporting CP","Man. United","Real Madrid","Juventus","Al-Nassr"], career:[{club:"Sporting CP",years:"2002-2003",color:"#008057"},{club:"Man. United",years:"2003-2009",color:"#da291c"},{club:"Real Madrid",years:"2009-2018",color:"#e5e7eb"},{club:"Juventus",years:"2018-2021",color:"#94a3b8"},{club:"Al-Nassr",years:"2023-Act.",color:"#facc15"}] },
@@ -1089,9 +993,6 @@
             { id:"dembele", name:"Ousmane Dembélé", wiki:"Ousmane_Dembélé", nat:"Francia", flag:"🇫🇷", club:"PSG", league:"Ligue 1", season:"2023/24", apps:42, goals:6, assists:14, pos:"DEL", age:29, careerGoals:95, value:60, color:"#004170", clubs:["Rennes","Borussia Dortmund","Barcelona","PSG"], career:[{club:"Borussia Dortmund",years:"2016-2017",color:"#facc15"},{club:"Barcelona",years:"2017-2023",color:"#a50044"},{club:"PSG",years:"2023-Act.",color:"#004170"}] }
         ];
 
-        // ============================================================
-        // 8 EQUIPOS PARA ADIVINA EL EQUIPO (DONA)
-        // ============================================================
         const DONUT_TEAMS = [
             { name:"Liverpool", season:"2015/16", slices:[
                 { flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", pct:34, color:"#f8fafc" },
@@ -1163,9 +1064,9 @@
         ];
 
         // ============================================================
-        // CACHÉ Y FOTOS VÍA WIKIPEDIA REST API
+        // CACHÉ Y FOTOS VÍA WIKIPEDIA REST API (CORREGIDO PARA GITHUB PAGES)
         // ============================================================
-        const IMG_CACHE_KEY = 'fq_img_cache_v1';
+        const IMG_CACHE_KEY = 'fq_img_cache_v2';
         let imgCache = {};
         try { imgCache = JSON.parse(localStorage.getItem(IMG_CACHE_KEY) || '{}'); } catch { imgCache = {}; }
         function saveImgCache() { try { localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(imgCache)); } catch {} }
@@ -1196,17 +1097,30 @@
         async function applyPortrait(player, imgEl, avEl, onLoad) {
             if (!imgEl || !avEl || !player) return;
             avEl.textContent = getInitials(player.name);
-            avEl.style.backgroundColor = player.color || '#00d4ff';
+            avEl.style.backgroundColor = player.color || '#10b981';
             avEl.style.color = '#030914';
-            imgEl.classList.remove('opacity-100'); imgEl.classList.add('opacity-0');
-            imgEl.removeAttribute('src');
+            imgEl.classList.remove('opacity-100');
+            imgEl.classList.add('opacity-0');
+            imgEl.referrerPolicy = 'no-referrer';
+
             const url = await fetchPlayerImage(player);
             if (!url) return;
+
+            let triedProxy = false;
             imgEl.onload = () => {
-                imgEl.classList.remove('opacity-0'); imgEl.classList.add('opacity-100');
+                imgEl.classList.remove('opacity-0');
+                imgEl.classList.add('opacity-100');
                 if (onLoad) onLoad();
             };
-            imgEl.onerror = () => { imgEl.classList.remove('opacity-100'); imgEl.classList.add('opacity-0'); };
+            imgEl.onerror = () => {
+                if (!triedProxy && url.includes('wikimedia.org')) {
+                    triedProxy = true;
+                    imgEl.src = `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=400&output=webp`;
+                } else {
+                    imgEl.classList.remove('opacity-100');
+                    imgEl.classList.add('opacity-0');
+                }
+            };
             imgEl.src = url;
         }
 
@@ -1284,15 +1198,13 @@
             });
         }
 
-        // ============================================================
-        // JUEGO 1: ADIVINA EL EQUIPO (DONA)
-        // ============================================================
+        // JUEGO 1: DONA
         let dTeam = null, dRevealed = [], dTries = 0, dOver = false;
         const D_MAX = 3;
 
         function startDonut() {
             dTeam = DONUT_TEAMS[Math.floor(Math.random() * DONUT_TEAMS.length)];
-            dRevealed = [0, 1]; // 2 sectores visibles al inicio
+            dRevealed = [0, 1];
             dTries = 0; dOver = false;
             document.getElementById('d-season').textContent = dTeam.season;
             document.getElementById('d-team-reveal').classList.add('hidden');
@@ -1357,9 +1269,8 @@
         function guessDonut(teamName) {
             if (dOver) return;
             dTries++;
-            if (teamName === dTeam.name) {
-                endDonut(true);
-            } else {
+            if (teamName === dTeam.name) endDonut(true);
+            else {
                 revealNextDonutSlice();
                 renderDonutPips(false);
                 renderDonutSVG();
@@ -1404,9 +1315,7 @@
             });
         }
 
-        // ============================================================
-        // JUEGO 2: STATDLE (0/5 INTENTOS)
-        // ============================================================
+        // JUEGO 2: STATDLE
         let sTarget = null, sTries = 0, sOver = false, sRevealedKeys = [];
         const S_MAX = 5;
         const S_FIELDS = [
@@ -1423,7 +1332,7 @@
         function startStatdle() {
             sTarget = PLAYERS[Math.floor(Math.random() * PLAYERS.length)];
             sTries = 0; sOver = false;
-            sRevealedKeys = ['apps', 'goals']; // 2 stats iniciales visibles
+            sRevealedKeys = ['apps', 'goals'];
             document.getElementById('s-input').disabled = false;
             document.getElementById('s-skip-btn').disabled = false;
             document.getElementById('s-result').classList.add('hidden');
@@ -1443,7 +1352,6 @@
                 const cls = i < sTries ? (won && i === sTries - 1 ? 'win' : 'miss') : '';
                 return `<span class="progress-pip ${cls}"></span>`;
             }).join('');
-
             const top = S_FIELDS.slice(0, 3);
             const bot = S_FIELDS.slice(3);
             const boxHtml = f => {
@@ -1501,9 +1409,7 @@
                 <button onclick="startStatdle()" class="btn-skip px-5 py-2 text-xs">Siguiente Jugador →</button>`;
         }
 
-        // ============================================================
-        // JUEGO 3: FUTBOL11 GRID (3x3 CON CAMISETAS SVG)
-        // ============================================================
+        // JUEGO 3: GRID
         function jerseySVG(main, stripe) {
             return `<svg viewBox="0 0 80 80" class="w-11 h-11 drop-shadow-md">
                 <path d="M20,14 L32,9 Q40,16 48,9 L60,14 L74,27 L64,37 L58,31 L58,72 L22,72 L22,31 L16,37 L6,27 Z" fill="${main}" stroke="#030914" stroke-width="2.5"/>
@@ -1564,7 +1470,7 @@
                         html += `<div class="rounded-xl bg-[#081326] border-2 border-f11cyan flex flex-col items-center justify-center p-1.5 min-h-[96px] text-center">
                             <div class="relative w-12 h-12 rounded-full overflow-hidden border border-f11cyan bg-[#030914] mb-1 flex items-center justify-center">
                                 <div id="gav-${key}" class="absolute inset-0 flex items-center justify-center text-xs font-black text-[#030914]"></div>
-                                <img id="gim-${key}" alt="" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-300" />
+                                <img id="gim-${key}" referrerpolicy="no-referrer" alt="" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-300" />
                             </div>
                             <span class="text-[10px] font-bold text-white leading-tight">${p.name}</span>
                         </div>`;
@@ -1634,9 +1540,7 @@
             showToast('Tablero revelado');
         }
 
-        // ============================================================
-        // JUEGO 4: ADIVINA EL JUGADOR (WHO ARE YA?)
-        // ============================================================
+        // JUEGO 4: ADIVINA EL JUGADOR
         let wTarget = null, wGuesses = [], wOver = false;
         function startWordle() {
             wTarget = PLAYERS[Math.floor(Math.random() * PLAYERS.length)];
@@ -1683,9 +1587,7 @@
             }
         }
 
-        // ============================================================
         // JUEGO 5: CARRERA A CIEGAS
-        // ============================================================
         let cTarget = null, cRev = 2, cOver = false;
         function startCareer() {
             const pool = PLAYERS.filter(p => p.career.length >= 2);
@@ -1716,16 +1618,14 @@
                 const res = document.getElementById('c-result');
                 res.classList.remove('hidden');
                 res.className = 'max-w-md mx-auto rounded-2xl p-4 border border-emerald-400 bg-emerald-500/10 text-center';
-                res.innerHTML = `<div class="relative w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-f11cyan bg-[#030914] mb-2 flex items-center justify-center"><div id="cav" class="absolute inset-0 flex items-center justify-center font-black text-[#030914]"></div><img id="cim" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-500" /></div>
+                res.innerHTML = `<div class="relative w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-f11cyan bg-[#030914] mb-2 flex items-center justify-center"><div id="cav" class="absolute inset-0 flex items-center justify-center font-black text-[#030914]"></div><img id="cim" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-500" /></div>
                     <div class="font-black text-white">🎉 ¡Acertaste! Era ${cTarget.name}</div>
                     <button onclick="startCareer()" class="btn-skip px-4 py-1.5 text-xs mt-2">Siguiente →</button>`;
                 applyPortrait(cTarget, document.getElementById('cim'), document.getElementById('cav'));
             } else { revealNextClub(); showToast('❌ Incorrecto. Club revelado.'); }
         }
 
-        // ============================================================
         // JUEGO 6: MAYOR O MENOR
-        // ============================================================
         let hlMetric = 'careerGoals', hlScore = 0, hlBest = parseInt(localStorage.getItem('fq_hl_best') || '0', 10), hlA = null, hlB = null, hlLock = false;
         function setHiLowMetric(m) {
             hlMetric = m === 'goals' ? 'careerGoals' : 'value';
@@ -1781,11 +1681,7 @@
             }
         }
 
-        // ============================================================
-        // INICIALIZACIÓN
-        // ============================================================
-        // JUEGO 7: FUTBOL11 WORDLE (5 LETRAS)
-        // ============================================================
+        // JUEGO 7: WORDLE 5 LETRAS
         const W5_WORDS = ["MESSI","RAMOS","PIRLO","SALAH","KROOS","GAKPO","SILVA","FODEN","PEDRI","POGBA","VIDAL","NEUER","ALABA","ALVES","HENRY","VIDIC","PUYOL","DEPAY","ROSSI","MARIO"];
         const KB_ROWS = [
             ["Q","W","E","R","T","Y","U","I","O","P"],
@@ -1877,9 +1773,7 @@
             if (k === 'ENTER' || k === 'BACKSPACE' || /^[A-ZÑ]$/.test(k)) handleW5Key(k);
         });
 
-        // ============================================================
-        // JUEGO 8: FUTBOL11 TOP 10
-        // ============================================================
+        // JUEGO 8: TOP 10
         let t10Mode = 'goals', t10List = [], t10Found = new Set();
         function startTop10(mode = 'goals') {
             t10Mode = mode; t10Found = new Set();
@@ -1914,9 +1808,7 @@
         }
         function giveUpTop10() { renderTop10(true); showToast('Top 10 revelado'); }
 
-        // ============================================================
-        // JUEGO 9: FUTBOL11 IMPOSTOR
-        // ============================================================
+        // JUEGO 9: IMPOSTOR
         const IMP_RULES = [
             { text:"Jugaron en el Real Madrid", match: p => p.clubs.includes("Real Madrid") },
             { text:"Jugaron en el Barcelona", match: p => p.clubs.includes("Barcelona") },
@@ -1939,7 +1831,7 @@
                 <button onclick="pickImpostor(${i})" id="imp-c-${i}" class="bg-f11card border-2 border-f11border hover:border-f11cyan rounded-2xl p-3.5 flex flex-col items-center text-center transition">
                     <div class="relative w-16 h-16 rounded-full overflow-hidden border-2 border-f11cyan/50 bg-[#030914] mb-2 flex items-center justify-center">
                         <div id="iav-${i}" class="absolute inset-0 flex items-center justify-center font-black text-[#030914]"></div>
-                        <img id="iim-${i}" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-300" />
+                        <img id="iim-${i}" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top opacity-0 transition-opacity duration-300" />
                     </div>
                     <div class="text-xs sm:text-sm font-black text-white">${p.name}</div>
                     <div class="text-[10px] text-slate-400">${p.flag} ${p.nat}</div>
@@ -1960,36 +1852,15 @@
             r.innerHTML = `<div class="font-black text-white">${won ? '🕵️ ¡Atrapaste al impostor!' : '❌ Ese sí cumplía la regla'}</div><p class="text-xs text-slate-300 mt-1">El impostor era <strong class="text-f11gold">${impData.impostor.name}</strong></p><button onclick="startImpostor()" class="btn-skip px-5 py-2 text-xs mt-3">Siguiente Ronda →</button>`;
         }
 
-        // ============================================================
-        // JUEGO 10: FUTBOL11 CONNECTIONS (4x4)
-        // ============================================================
-        const CONN_SETS = [
-            {
-                title:"Real Madrid", color:"bg-f11gold text-[#030914]",
-                names:["Kylian Mbappé","Vinícius Jr.","Jude Bellingham","Luka Modrić"]
-            },
-            {
-                title:"Argentina", color:"bg-f11cyan text-[#030914]",
-                names:["Lionel Messi","Lautaro Martínez","Julián Álvarez","Ángel Di María"]
-            },
-            {
-                title:"Brasil", color:"bg-emerald-500 text-[#030914]",
-                names:["Neymar Jr.","Alisson Becker","Casemiro","Enner Valencia"] // Enner replaced below
-            },
-            {
-                title:"Alemania", color:"bg-violet-500 text-white",
-                names:["Jamal Musiala","Florian Wirtz","Toni Kroos","Robert Lewandowski"]
-            }
-        ];
+        // JUEGO 10: CONNECTIONS
         let connGroups = [], connPool = [], connSel = [], connSolved = [], connMistakes = 4;
         function startConnections() {
             connGroups = [
                 { title:"Delanteros del Real Madrid / Ex", color:"bg-f11gold text-[#030914]", names:["Kylian Mbappé","Vinícius Jr.","Karim Benzema","Cristiano Ronaldo"] },
                 { title:"Selección Argentina", color:"bg-f11cyan text-[#030914]", names:["Lionel Messi","Lautaro Martínez","Julián Álvarez","Ángel Di María"] },
-                { title:"Selección de Alemania", color:"bg-violet-500 text-white", names:["Jamal Musiala","Florian Wirtz","Toni Kroos","Cole Palmer"] },
+                { title:"Selección de Inglaterra", color:"bg-violet-500 text-white", names:["Jude Bellingham","Harry Kane","Bukayo Saka","Cole Palmer"] },
                 { title:"Ex / Actuales Barcelona", color:"bg-emerald-500 text-[#030914]", names:["Lamine Yamal","Robert Lewandowski","Pedri","Luis Suárez"] }
             ];
-            connGroups[2] = { title:"Selección de Inglaterra", color:"bg-violet-500 text-white", names:["Jude Bellingham","Harry Kane","Bukayo Saka","Cole Palmer"] };
             connSolved = []; connSel = []; connMistakes = 4;
             connPool = connGroups.flatMap(g => g.names).sort(() => Math.random() - 0.5);
             document.getElementById('conn-result').classList.add('hidden');
@@ -2042,9 +1913,6 @@
             }
         }
 
-        // ============================================================
-        // INICIALIZACIÓN
-        // ============================================================
         window.addEventListener('DOMContentLoaded', () => {
             refreshHeader();
             setupDonutAC();
